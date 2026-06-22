@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Local Services </title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ================= BACKGROUND IMAGE ================= */
+body{
+  margin: 0;
+  min-height: 100vh;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("images/background.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  animation: bgZoom 18s ease-in-out infinite;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(205, 205, 206, 0.9);
+  backdrop-filter:blur(12px);
+  z-index:1000;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+.nav-links a,
+.nav-links button{
+  margin-left:20px;
+  background:none;
+  border:none;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:50px;
+  animation:float 3s infinite;
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:80px 20px;
+  background:rgba(2,6,23,0.85);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+/* ================= CATEGORIES ================= */
+.categories{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.cat{
+  background:rgba(255,255,255,.18);
+  padding:20px 30px;
+  border-radius:30px;
+  backdrop-filter:blur(10px);
+}
+
+/* ================= SERVICES ================= */
+.services{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:260px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,.18);
+  text-align:center;
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.25);
+}
+
+/* ================= HOW IT WORKS ================= */
+.steps{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.step{
+  width:200px;
+  text-align:center;
+}
+
+/* ================= CTA ================= */
+.cta{
+  background:rgba(192, 197, 204, 0.9);
+  text-align:center;
+  padding:60px 20px;
+}
+
+.cta button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#1a5dc9;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:25px;
+  background:#000;
+  font-size:14px;
+}
+
+/* ================= MODALS ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box{
+  background:rgba(255,255,255,.18);
+  padding:30px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  backdrop-filter:blur(15px);
+}
+
+.modal-box input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+.modal-box button{
+  width:100%;
+  padding:10px;
+  background:white;
+  border:none;
+  cursor:pointer;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes bgZoom{
+  0%{ background-size:100%; }
+  50%{ background-size:110%; }
+  100%{ background-size:100%; }
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo">Local Services</div>
+  <div class="nav-links">
+    <a href="index.html">Services</a>
+    <button onclick="openLogin()">Customer Login</button>
+    <button onclick="openProvider()">Join as Provider</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Trusted Local Professionals</h1>
+  </div>
+</div>
+
+
+
+<!-- HOW IT WORKS -->
+<section>
+<h2>How It Works</h2>
+<div class="steps">
+  <div class="step">🔍 Select Service</div>
+  <div class="step">📅 Book Slot</div>
+  <div class="step">🛠️ Get Service</div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Need Service Today?</h2>
+  <button onclick="openLogin()">Book Now</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Local Services Platform<br><br>
+<strong>Disclaimer:</strong> Service providers listed on this platform are independent professionals and not employees of the company.
+</footer>
+
+<!-- CUSTOMER LOGIN -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeAll()">✖</span>
+
+    <h3>Customer Login</h3>
+
+    <input type="tel"
+           id="mobile"
+           placeholder="Mobile Number">
+
+    <input type="text"
+           id="otp"
+           placeholder="Enter OTP">
+
+    <button onclick="verifyLogin()">
+      Verify & Login
+    </button>
+
+  </div>
+</div>
+
+<!-- PROVIDER REGISTRATION -->
+<div class="modal" id="providerModal">
+  <div class="modal-box">
+  <span class="close" onclick="closeAll()">✖</span>
+  <h3>Join as Service Provider</h3>
+  <input type="text" id="fullname" placeholder="Full Name">
+  <input type="number" id="providerMobile" placeholder="Mobile Number">
+  <input type="text" id="serviceCategory" placeholder="Service Category">
+  <input type="text" id="location" placeholder="City / Area">
+  <input type="number" id="experience" placeholder="Experience (Years)">
+  <button onclick="submitProvider()">Submit Application</button>
+  </div>
+</div>
+
+<script>
+
+function openLogin(){
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function openProvider(){
+  document.getElementById("providerModal").style.display="flex";
+}
+
+function closeAll(){
+  document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display="none";
+  });
+}
+
+
+function verifyLogin(){
+
+  let mobile=document.getElementById("mobile").value;
+  let otp=document.getElementById("otp").value;
+
+  if(mobile==""){
+    alert("Please enter mobile number");
+    return;
+  }
+
+  if(otp==""){
+    alert("Please enter OTP");
+    return;
+  }
+
+  if(otp!="1234"){
+    alert("Invalid OTP");
+    return;
+  }
+
+  alert("Login Successful!");
+
+window.location.href="dashboard.html";
+}
+
+</script>
+
+<script>
+function submitProvider(){
+
+let fullname=document.getElementById("fullname").value;
+let mobile=document.getElementById("providerMobile").value;
+let category=document.getElementById("serviceCategory").value;
+let location=document.getElementById("location").value;
+let experience=document.getElementById("experience").value;
+
+if(
+fullname=="" ||
+mobile=="" ||
+category=="" ||
+location=="" ||
+experience==""
+){
+alert("Please fill all details");
+return;
+}
+alert("Application Submitted Successfully! \n\nYour profile is under review.");
+closeAll();
+
+}
+
+</script>
+</body>
+</html>

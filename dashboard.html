@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Dashboard | Local Services</title>
+
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+background-image:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("images/background.jpeg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+animation:bgZoom 18s ease-in-out infinite;
+
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+position:fixed;
+
+top:0;
+
+width:100%;
+
+padding:15px 40px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(205,205,206,0.90);
+
+backdrop-filter:blur(12px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:22px;
+
+font-weight:600;
+
+color:#000;
+}
+
+.logout{
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:30px;
+
+background:#1a5dc9;
+
+color:white;
+
+cursor:pointer;
+
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+
+padding-top:120px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:50px;
+
+animation:float 3s infinite;
+}
+
+.hero p{
+
+margin-top:10px;
+
+font-size:18px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+
+padding:70px 20px;
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+flex-wrap:wrap;
+
+}
+
+/* CARDS */
+
+.card{
+
+width:320px;
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.25);
+
+box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+transition:0.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card h2{
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+margin:10px 0;
+
+}
+
+.status{
+
+display:inline-block;
+
+padding:8px 18px;
+
+border-radius:25px;
+
+font-weight:600;
+
+margin-top:10px;
+
+}
+
+.accepted{
+
+background:#00c853;
+
+}
+
+.pending{
+
+background:#ff9800;
+
+}
+
+.completed{
+
+background:#2196f3;
+
+}
+
+/* PROVIDER */
+
+.provider{
+
+margin-top:20px;
+
+padding-top:15px;
+
+border-top:1px solid rgba(255,255,255,.25);
+
+}
+
+/* FOOTER */
+
+footer{
+
+text-align:center;
+
+padding:25px;
+
+background:#000;
+
+font-size:14px;
+
+margin-top:40px;
+
+}
+
+/* ANIMATION */
+
+@keyframes bgZoom{
+
+0%{
+
+background-size:100%;
+
+}
+
+50%{
+
+background-size:110%;
+
+}
+
+100%{
+
+background-size:100%;
+
+}
+
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+
+🏠 Local Services
+
+</div>
+
+<button class="logout"
+
+onclick="logout()">
+
+Logout
+
+</button>
+
+</nav>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+<h1>Welcome Customer 👋</h1>
+
+<p>Track all your bookings here</p>
+
+</div>
+
+
+<!-- BOOKINGS -->
+
+<div class="dashboard">
+
+
+<div class="card">
+
+<h2>⚡ Electrician</h2>
+
+<p><b>Date :</b> 12-08-2026</p>
+
+<p><b>Time :</b> 10:00 AM</p>
+
+<div class="status accepted">
+
+Accepted
+
+</div>
+
+<div class="provider">
+
+<h3>Assigned Provider</h3>
+
+<p>👨 Ravi Kumar</p>
+
+<p>📞 9876543210</p>
+
+<p>📍 Chennai</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>🚿 Plumber</h2>
+
+<p><b>Date :</b> 15-08-2026</p>
+
+<p><b>Time :</b> 02:00 PM</p>
+
+<div class="status pending">
+
+Pending
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>🏗 Civil Work</h2>
+
+<p><b>Date :</b> 20-08-2026</p>
+
+<p><b>Time :</b> 11:00 AM</p>
+
+<div class="status completed">
+
+Completed
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+© 2026 Local Services Platform
+
+<br><br>
+
+Service providers are independent professionals and not employees of the company.
+
+</footer>
+
+
+<script>
+
+function logout(){
+
+if(confirm("Do you want to logout?")){
+
+window.location.href="index.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

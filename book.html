@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Service | Local Services Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("images/background.jpeg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  animation:bgZoom 18s ease-in-out infinite;
+  color:white;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+ background:rgba(205, 205, 206, 0.9);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+}
+
+/* HERO */
+.hero{
+  min-height:40vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding-top:80px;
+}
+
+.hero h1{
+  font-size:45px;
+  animation:float 3s infinite;
+}
+
+/* BOOK FORM */
+section{
+  padding:60px 20px;
+  display:flex;
+  justify-content:center;
+}
+
+.form-box{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+.form-box h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.form-box input,
+.form-box textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+.form-box textarea{
+  resize:none;
+  height:80px;
+}
+
+.form-box button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#1a5dc9;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* SUCCESS POPUP */
+.success-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.success-box{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:30px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  animation:popUp 0.6s ease forwards;
+}
+
+.checkmark{
+  font-size:60px;
+  color:#00ff9d;
+  margin-bottom:15px;
+  animation:scaleUp 0.6s ease;
+}
+
+.success-box h2{
+  margin-bottom:10px;
+}
+
+.success-box p{
+  font-size:14px;
+  opacity:0.9;
+}
+
+.success-box button{
+  margin-top:20px;
+  padding:12px 35px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#1a5dc9;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,0.4);
+  font-size:14px;
+}
+
+/* ANIMATIONS */
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+@keyframes bgZoom{
+  0%{background-size:100%;}
+  50%{background-size:110%;}
+  100%{background-size:100%;}
+}
+
+@keyframes popUp{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+@keyframes scaleUp{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo">Local Services</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Book Your Service</h1>
+    <p>Fill the details & confirm booking</p>
+  </div>
+</div>
+
+<!-- BOOK FORM -->
+<section>
+  <div class="form-box">
+    <h2>Booking Details</h2>
+    <input type="text" id="service" placeholder="Service Name">
+    <input type="text" id="address" placeholder="Your Address">
+    <input type="date" id="date">
+    <input type="time" id="time">
+    <textarea placeholder="Current issue (optional)"></textarea>
+    <button onclick="validateBooking()">Confirm Booking</button>
+  </div>
+</section>
+
+<!-- SUCCESS POPUP -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="checkmark">✔</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your service has been booked successfully.<br>
+       Our professional will contact you soon.</p>
+    <button onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Local Services Platform<br>
+Service providers are independent professionals
+</footer>
+
+<script>
+
+function validateBooking(){
+
+  let service=document.getElementById("service").value;
+  let address=document.getElementById("address").value;
+  let date=document.getElementById("date").value;
+  let time=document.getElementById("time").value;
+
+  if(service=="" || address=="" || date=="" || time==""){
+    alert("Please fill all required details.");
+    return;
+  }
+
+  document.getElementById("successModal").style.display="flex";
+}
+
+
+function closeSuccess(){
+  document.getElementById("successModal").style.display="none";
+  window.location.href="dashboard.html";
+}
+
+
+</script>
+
+</body>
+</html>
